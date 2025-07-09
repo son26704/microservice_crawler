@@ -1,0 +1,50 @@
+server:
+  port: 8081
+
+spring:
+  kafka:
+    # bootstrap-servers: localhost:9092
+    bootstrap-servers: kafka:29092
+    consumer:
+      group-id: article-indexer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.dantri.crawler.domain,java.util,java.lang"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  elasticsearch:
+    # uris: http://localhost:9200
+    uris: http://elasticsearch:9200
+
+  data:
+    redis:
+      cluster:
+        nodes:
+          # - localhost:6379
+          # - localhost:6380
+          # - localhost:6381
+          # - localhost:6382
+          # - localhost:6383
+          # - localhost:6384
+          - redis-1:6379
+          - redis-2:6380
+          - redis-3:6381
+          - redis-4:6382
+          - redis-5:6383
+          - redis-6:6384
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+indexer:
+  six-months-millis: 15552000000
+  non-article-ttl: 18000000     # 5h
