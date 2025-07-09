@@ -2,7 +2,7 @@ version: "3.8"
 services:
   crawler:
     build:
-      context: ../Crawler
+      context: ./Crawler
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
@@ -26,7 +26,7 @@ services:
 
   article-downloader:
     build:
-      context: ../article-downloader
+      context: ./article-downloader
       dockerfile: Dockerfile
     ports:
       - "8082:8082"
@@ -37,7 +37,7 @@ services:
 
   article-indexer:
     build:
-      context: ../article-indexer
+      context: ./article-indexer
       dockerfile: Dockerfile
     ports:
       - "8081:8081"
@@ -61,7 +61,7 @@ services:
 
   article-parser:
     build:
-      context: ../article-parser
+      context: ./article-parser
       dockerfile: Dockerfile
     ports:
       - "8083:8083"
@@ -267,7 +267,7 @@ services:
   filebeat:
     image: docker.elastic.co/beats/filebeat:8.15.0
     volumes:
-      - ../../logs:/usr/share/filebeat/logs:ro
+      - ./logs:/usr/share/filebeat/logs:ro
       - ./filebeat.yml:/usr/share/filebeat/filebeat.yml
     depends_on:
       - logstash
