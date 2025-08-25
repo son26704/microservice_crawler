@@ -7,6 +7,7 @@ import com.dantri.crawler.queue.RedisQueueManager;
 import com.dantri.crawler.worker.CrawlWorker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.quartz.*;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -32,13 +33,13 @@ public class CrawlService implements ApplicationListener<ApplicationReadyEvent> 
     private final CrawlQueueManager queue;
     private final AtomicBoolean running = new AtomicBoolean(true);
     private final StringRedisTemplate redis;
-    private final String streamKey = "crawler:queue";
+    private static final String streamKey = "crawler:queue";
     private final String group = "crawler-group";
     private final String consumerName = "worker-" + System.currentTimeMillis();
     private final Consumer consumer = Consumer.from(group, consumerName);
 
     @Override
-    public void onApplicationEvent(ApplicationReadyEvent event) {
+    public void onApplicationEvent(@NotNull ApplicationReadyEvent event) {
         if (queue instanceof RedisQueueManager redisQueueManager) {
             redisQueueManager.cleanupOldConsumers(3_600_000);
             redisQueueManager.trimStream(100000);

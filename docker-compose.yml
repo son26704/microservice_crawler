@@ -23,6 +23,8 @@ services:
         condition: service_healthy
     networks:
       - redis-net
+    volumes:
+      - ./logs/crawler:/app/logs
 
   article-downloader:
     build:
@@ -58,6 +60,8 @@ services:
         condition: service_healthy
     networks:
       - redis-net
+    volumes:
+      - ./logs/article-indexer:/app/logs
 
   article-parser:
     build:
@@ -69,6 +73,8 @@ services:
       - kafka
     networks:
       - redis-net
+    volumes:
+      - ./logs/article-parser:/app/logs
       
   redis-1:
     image: redis:6.2

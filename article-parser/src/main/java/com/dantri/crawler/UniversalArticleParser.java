@@ -1,6 +1,5 @@
 package com.dantri.crawler;
 
-import com.dantri.crawler.CrawlerProperties;
 import com.dantri.crawler.domain.Article;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

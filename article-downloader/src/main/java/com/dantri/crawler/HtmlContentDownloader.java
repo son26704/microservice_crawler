@@ -1,7 +1,7 @@
 package com.dantri.crawler;
 
 import com.dantri.crawler.domain.HtmlPage;
-import com.dantri.crawler.domain.ParseRequest;
+import com.dantri.crawler.domain.UrlTask;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
@@ -30,8 +30,9 @@ public class HtmlContentDownloader {
     private static final String OUT_TOPIC = "html-content";
 
     @KafkaListener(topics = "parse-requests", groupId = "downloader")
-    public void handleParseRequest(ParseRequest req) {
-        String url = req.getUrl();
+    public void handleUrlTask(UrlTask task) {
+        String url = task.getUrl();
+        int level = task.getLevel();
 
         Request request = new Request.Builder()
                 .url(url)
@@ -46,10 +47,10 @@ public class HtmlContentDownloader {
             }
 
             String html = response.body().string();
-            HtmlPage page = new HtmlPage(url, html);
+            HtmlPage page = new HtmlPage(url, html, level);
 
             kafkaTemplate.send(OUT_TOPIC, url, page);
-            log.info("Downloaded and sent HTML of {}", url);
+            log.info("Downloaded and sent HTML of {} (level={})", url, level);
 
         } catch (IOException e) {
             log.error("Error downloading {}: {}", url, e.getMessage());

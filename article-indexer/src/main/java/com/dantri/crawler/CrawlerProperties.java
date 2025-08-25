@@ -11,4 +11,5 @@ public class CrawlerProperties {
     private String redisPrefix = "crawler";
     private long nonArticleTtl = 18000000L;
     private long sixMonthsMillis = 15552000000L;
+    private long inflightTtlMs = 3600000L;
 }

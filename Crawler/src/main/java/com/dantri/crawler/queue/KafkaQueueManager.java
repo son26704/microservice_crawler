@@ -8,8 +8,9 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.Comparator;
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -20,7 +21,12 @@ import java.util.concurrent.TimeUnit;
 public class KafkaQueueManager implements CrawlQueueManager {
 
     private final KafkaTemplate<String, UrlTask> kafkaTemplate;
-    private final BlockingQueue<UrlTask> queue = new LinkedBlockingQueue<>(100000);
+
+    // PriorityBlockingQueue thay vì LinkedBlockingQueue
+    // Comparator: level nhỏ -> ưu tiên trước
+    private final BlockingQueue<UrlTask> queue =
+            new PriorityBlockingQueue<>(100000, Comparator.comparingInt(UrlTask::getLevel));
+
     private static final String TOPIC = "crawler-tasks";
 
     @Override
@@ -62,7 +68,6 @@ public class KafkaQueueManager implements CrawlQueueManager {
 
     @Override
     public void cleanupOldConsumers(long idleThresholdMs) {
-        // This is a Redis Stream specific concept and not applicable to Kafka consumers.
         log.info("cleanupOldConsumers is not applicable for KafkaQueueManager");
     }
-} 
+}

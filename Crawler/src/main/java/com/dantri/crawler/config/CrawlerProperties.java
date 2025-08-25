@@ -25,5 +25,6 @@ public class CrawlerProperties {
         private int  minBodyLength       = 150;
         private int  minTagLength        = 20;
         private long nonArticleTtl       = 18000000L;
+        private long inflightTtlMs       = 3600000L;
     }
 }

@@ -10,4 +10,5 @@ import lombok.NoArgsConstructor;
 public class HtmlPage {
     private String url;
     private String html;
+    private int level;
 }

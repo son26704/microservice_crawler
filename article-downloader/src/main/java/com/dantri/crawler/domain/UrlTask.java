@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ParseRequest {
+public class UrlTask {
     private String url;
+    private int level;
 }
